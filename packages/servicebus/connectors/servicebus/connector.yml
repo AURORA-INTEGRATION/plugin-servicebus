@@ -1,0 +1,22 @@
+kind: connector
+id: common.connectors.servicebus
+type: servicebus
+name: Azure Service Bus
+description: Azure Service Bus — send and receive queue messages (connection string).
+icon: Radio
+fields:
+  connection_string:
+    type: string
+    required: true
+    secret: true
+    description: Service Bus namespace connection string.
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/servicebus/client.py
+operations:
+  - common.connectors.servicebus.sendMessage
+  - common.connectors.servicebus.receiveMessages
+ui:
+  color: "#0078d4"
+  group: Messaging
+  menu: Azure Service Bus

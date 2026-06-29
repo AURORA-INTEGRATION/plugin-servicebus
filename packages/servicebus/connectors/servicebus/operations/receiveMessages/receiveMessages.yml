@@ -1,0 +1,20 @@
+kind: python_service
+id: common.connectors.servicebus.receiveMessages
+name: Service Bus — Receive
+description: Receive and complete up to N messages from a queue.
+script: connectors/servicebus/operations/receiveMessages/receiveMessages.py
+input:
+  servicebus_alias: { type: string, required: true, description: Service Bus connector instance alias. }
+  queue: { type: string, required: true, description: Queue name. }
+  max_messages: { type: integer, required: false, default: 10, description: Max messages. }
+  max_wait_time: { type: integer, required: false, default: 5, description: Max wait seconds. }
+output:
+  messages: { type: any }
+  count: { type: integer }
+ui:
+  mode: form
+  operation: receiveMessages
+  fields:
+    - { name: queue, label: Queue, type: text, required: true }
+    - { name: max_messages, label: Max messages, type: number, default: 10 }
+    - { name: max_wait_time, label: Max wait (s), type: number, default: 5 }

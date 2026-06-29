@@ -1,0 +1,18 @@
+kind: python_service
+id: common.connectors.servicebus.sendMessage
+name: Service Bus — Send
+description: Send a message to a queue.
+script: connectors/servicebus/operations/sendMessage/sendMessage.py
+input:
+  servicebus_alias: { type: string, required: true, description: Service Bus connector instance alias. }
+  queue: { type: string, required: true, description: Queue name. }
+  body: { type: any, required: true, description: Message body (string or object). }
+output:
+  queue: { type: string }
+  ok: { type: boolean }
+ui:
+  mode: form
+  operation: sendMessage
+  fields:
+    - { name: queue, label: Queue, type: text, required: true }
+    - { name: body, label: Body, type: code }

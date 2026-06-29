@@ -1,0 +1,6 @@
+name: servicebus
+version: 1.0.0
+description: Azure Service Bus — send and receive queue messages (connection string).
+hidden: true
+dependencies:
+  - azure-servicebus
